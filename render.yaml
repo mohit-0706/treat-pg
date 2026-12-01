@@ -1,0 +1,25 @@
+# Render setup when the database is on Supabase (see DEPLOY.md, "Vercel + Supabase + Render").
+# On render.com: New > Blueprint > pick this repository. Then fill in the three values marked sync:false.
+services:
+  - type: web
+    name: treat
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL       # Supabase "Session pooler" connection string
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY        # Render puts a proxy in front of the server
+        value: "1"
+      - key: CORS_ORIGIN        # Your Vercel address, no slash at the end: https://treat-abc.vercel.app
+        sync: false
+      - key: APP_URL            # Same Vercel address (used in email links)
+        sync: false
+      - key: UPLOAD_DIR         # Photos. Free Render disks are wiped on every deploy; see DEPLOY.md
+        value: /var/data/uploads
